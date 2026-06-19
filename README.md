@@ -11,7 +11,7 @@ A 3D Rubik's Cube simulator with an integrated optimal solver built with C++17 a
 - Random scramble generator (22 moves)
 - Optimal two-phase solver (Kociemba-like algorithm) with solve times in microseconds
 - Adjustable animation speed (0.5x, 1x, 2x, 3x)
-- Orbital camera controlled by mouse drag
+- Orbital camera
 - On-screen HUD showing scramble, solution, solve time, and FPS
 
 ## Requirements
