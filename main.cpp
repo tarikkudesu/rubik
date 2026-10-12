@@ -507,8 +507,17 @@ int main(int ac, char **av)
         std::cerr << "Wrong number of arguments" << std::endl;
         return 1;
     }
+    try
     {
         App app(parser(av[1]));
         app.run();
+    }
+    catch (std::invalid_argument &e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+    catch (...)
+    {
+        std::cerr << "An error might have eccured during execution" << std::endl;
     }
 }

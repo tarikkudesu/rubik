@@ -4,6 +4,16 @@
 
 #define MAX_DEPTH 50
 
+std::size_t Solver::indexOf(int value)
+{
+    return static_cast<std::size_t>(value);
+}
+
+bool    Solver::isPhaseTwoMove(int face, int power)
+{
+    return !(face == 1 || face == 2 || face == 4 || face == 5) || power == 2;
+}
+
 const std::vector<Move> &Solver::buildSolution(int length)
 {
     for (int i = 0; i < length; ++i)
@@ -42,7 +52,7 @@ void Solver::applyPhaseTwoMove(int depth, int move) {
     phaseTwo.minDist[indexOf(depth + 1)] = phaseTwoHeuristic(depth + 1);
 }
 
-Solver::SearchResult Solver::tryPhaseTwoDepth(int length, int depth)
+SearchResult Solver::tryPhaseTwoDepth(int length, int depth)
 {
     if (phaseTwo.minDist[indexOf(length)] == 0)
         return SearchResult { SearchStatus::Found, length };
@@ -71,7 +81,7 @@ Solver::SearchResult Solver::tryPhaseTwoDepth(int length, int depth)
     return SearchResult { SearchStatus::NotFound, 0 };
 }
 
-Solver::SearchResult Solver::searchPhaseTwoDepths(int length)
+SearchResult Solver::searchPhaseTwoDepths(int length)
 {
     for (int depth = 0; depth <= MAX_DEPTH - length; ++depth)
     {
@@ -110,7 +120,7 @@ bool Solver::repeatsPreviousAxis(int depth, int face)
     return previous == face || previous == face + 3;
 }
 
-Solver::SearchResult Solver::searchPhaseOneCandidatesAtDepth(int length, int depth)
+SearchResult Solver::searchPhaseOneCandidatesAtDepth(int length, int depth)
 {
     if (phaseOne.minDist[indexOf(length)] == 0)
     {
@@ -139,7 +149,7 @@ Solver::SearchResult Solver::searchPhaseOneCandidatesAtDepth(int length, int dep
     return SearchResult { SearchStatus::NotFound, 0 };
 }
 
-Solver::SearchResult Solver::searchPhaseOneDepths()
+SearchResult Solver::searchPhaseOneDepths()
 {
     for (int depth = 0; depth <= MAX_DEPTH; ++depth)
     {
